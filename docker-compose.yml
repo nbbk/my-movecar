@@ -1,0 +1,25 @@
+version: '3'
+services:
+  movecar:
+    build: .
+    container_name: movecar
+    restart: always
+    ports:
+      - "3322:3322"
+    environment:
+      # 外部访问地址 (用于生成车主点击的链接)，必须是你部署后的公网地址
+      - APP_URL=http://192.168.1.9:3322
+      
+      # 推送配置 (三选一)
+      
+      # 1. 使用 Bark (iOS)
+      # - PUSH_TYPE=bark
+      # - PUSH_KEY=你的BarkKey
+      
+      # 2. 使用 Server酱 (微信)
+      # - PUSH_TYPE=serverchan
+      # - PUSH_KEY=你的ServerChanSendKey
+      
+      # 3. 使用 PushPlus (微信)
+      - PUSH_TYPE=pushplus
+      - PUSH_KEY=你的PushPlusToken
